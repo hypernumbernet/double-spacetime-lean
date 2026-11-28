@@ -280,9 +280,12 @@ the freeze and returns (`PhotonReturn`).
 derive $G$. The admissible ceiling, read as a redshift floor, does not
 form a one-way horizon $A = 0$ on that chart.
 
-Scattering signs fix a window and refuse a point. Repulsion at $1/2$ and
-attraction on $[1, 2]$ are exactly $1/2 < r_1 < 1$, so
-$14/15 < \ell < 19/10$. Every radius whose phase ignores $\ell$ cancels
+Scattering signs fix a window and refuse a point. A negative sign at $1/2$ and
+a positive sign on $[1, 2]$ are exactly $1/2 < r_1 < 1$, so
+$14/15 < \ell < 19/10$. The sign labels the radius. Length $1$ selects
+$r_1 = 1/(2x_1)$, the core lies strictly inside that node, and a spatial
+translator reaches both with acceleration zero. The commutator time-shifts
+the event and leaves the spatial coordinate fixed. Every radius whose phase ignores $\ell$ cancels
 $\ell$. Equating $\ell$ to the charged-pion Compton stand-in selects one
 reversal scale in $(1/2, 1)$. Channel theorems still take $r_1$ as an
 input (`SignReversal`, `ScatteringScale`, `StrongChannel`, `LengthRule`).
@@ -359,7 +362,10 @@ and does not accelerate. The commutator is the time translation $N_0$, and
 $1 + s N_0$ fixes the spatial legs, so the torsion-star labels at radii $2$
 and $4$ stay. The witness momentum is null at parameter $1$ and timelike at
 the first node, where the coasting phase arrives with acceleration zero. A
-positive chart term labels the radius. No angular momentum is assigned.
+positive chart term labels the radius. At the quoted core $1/2$, read with
+length $1$, that label is larger than the coasting speed and larger than the
+time-translation amplitude, and the spatial coordinate of the event stays.
+No angular momentum is assigned.
 
 On the equal-scale locus the electromagnetic force is the Coulomb force
 divided by the interference factor $\gamma_s$. The sign of $\gamma_s$ is

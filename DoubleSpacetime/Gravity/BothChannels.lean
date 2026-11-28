@@ -11,9 +11,10 @@ set_option linter.style.native false
 /-!
 # Both channels at once
 
-Where the two interference factors share a sign, the separation-increasing
-force of an unlike pair does not vanish. The vanishing condition itself does
-not mention the separation: once the two interference factors are fixed, either
+Where the two interference factors share a sign, both terms of an unlike pair
+are nonzero and carry that sign. A positive value labels the pair. It is not a
+time derivative of the separation. The vanishing condition itself does not
+mention the separation: once the two interference factors are fixed, either
 every positive radius is a zero or none is. \(G\), the masses, \(\alpha\),
 \(\hbar\), and \(c\) are inputs; no spectrum, binding, or opposite-sign
 force-free radius is derived.
@@ -25,8 +26,8 @@ namespace Gravity
 
 open Real SI
 
-/-- Separation-increasing force of a massive charged pair. `κ` is `G m₁ m₂` and `coul` is
-`k q₁ q₂`. -/
+/-- Chart term of a massive charged pair. `κ` is `G m₁ m₂` and `coul` is `k q₁ q₂`.
+A positive value labels the separation. -/
 noncomputable def pairChannelForce (κ coul γG γE r : ℝ) : ℝ :=
   -κ / (γG * r ^ 2) + coul / (γE * r ^ 2)
 

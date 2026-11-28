@@ -143,10 +143,14 @@ Child module docs hold the checked boundary, and `Gravity.Regression` adds no cl
   derivative vanishes. The commutator is `N₀`, and `1 + s N₀` fixes the spatial legs, so the
   torsion-star labels at radii `2` and `4` stay. The witness is null at parameter `1` and timelike
   at `nodeParameter`, where the coasting phase meets the first node and the separation accelerates
-  by zero. Two comoving particles on the shared one-axis freeze have translator coefficient `1`,
-  not that gap, and body velocity `0`. Distinct admissible shell boosts leave a rotor, whose
-  mismatch is not `γ_s`. The repulsive layer stays the sign of `γ_s`. No angular momentum and no
-  shell mass are assigned.
+  by zero. Length `1` selects reversal `1/(2 x₁)` inside `(1/2, 1)`. The quoted core `1/2` lies
+  strictly inside that node. A spatial translator reaches both radii with acceleration zero, and
+  its commutator with the unit boost time-shifts the event at the core without moving the spatial
+  coordinate. The chart term is larger than that amplitude. The core is not a turning point and
+  not the chart pole. Two comoving particles on the shared one-axis freeze have translator
+  coefficient `1`, not that gap, and body velocity `0`. Distinct admissible shell boosts leave a
+  rotor, whose mismatch is not `γ_s`. The repulsive layer stays the sign of `γ_s`. No angular
+  momentum and no shell mass are assigned.
 * `ElectronExclusion` — two electrons above the Bohr radius repel electrically and attract
   gravitationally; no spin-statistics theorem is claimed.
 * `SpinVersusExclusion` — spin reversal keeps the place and reverses the spin vector; no

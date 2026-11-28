@@ -2919,6 +2919,36 @@ example (s : ℝ) :
     RepulsionMomentum.witness_null_at_one, RepulsionMomentum.witness_timelike_at_node,
     RepulsionMomentum.coast_phase_at_node, RepulsionMomentum.separation_accel_at_node⟩
 
+/-- Regression: the quoted core is inside the first node. A spatial translator reaches it with
+acceleration zero, and the commutator time-shifts the event without moving the spatial coordinate.
+The chart term is larger than that amplitude. -/
+example :
+    (1 / 2 : ℝ) < RepulsionMomentum.coreReversal ∧
+      RepulsionMomentum.coreReversal < 1 ∧
+        gammaSEqual (RepulsionMomentum.coreLength /
+            (2 * layerRadius RepulsionMomentum.coreLength resonanceRoot1)) = 0 ∧
+          RelationalMotor.separationCoefficient RelationalMotor.zeroTrans
+              RelationalMotor.zeroTrans RelationalMotor.zeroTrans
+              RepulsionMomentum.coreVelocity 1 1 = RepulsionMomentum.coreRadius ∧
+            deriv (deriv (fun s => RelationalMotor.separationCoefficient
+              RelationalMotor.zeroTrans RelationalMotor.zeroTrans RelationalMotor.zeroTrans
+              RepulsionMomentum.coreVelocity s 1)) 1 = 0 ∧
+              MotorForce.motorForceCoefficient
+                  ⟨Amplification.pureBoost 1, RepulsionMomentum.coreVelocity⟩ =
+                ![RepulsionMomentum.coreRadius, 0, 0, 0] ∧
+                Sandwich.sandwich
+                    (Motor.expTrans ⟨![RepulsionMomentum.coreRadius, 0, 0, 0]⟩)
+                    (KillingAxis.event ![0, RepulsionMomentum.coreRadius, 0, 0]) =
+                  KillingAxis.event
+                    ![RepulsionMomentum.coreRadius, RepulsionMomentum.coreRadius, 0, 0] ∧
+                  RepulsionMomentum.coreRadius <
+                    gravityLayerTerm 1 RepulsionMomentum.coreLength
+                      RepulsionMomentum.coreRadius :=
+  ⟨RepulsionMomentum.coreReversal_mem_window.1, RepulsionMomentum.coreReversal_mem_window.2,
+    RepulsionMomentum.core_node_denominator, RepulsionMomentum.core_at_one,
+    RepulsionMomentum.core_accel 1, RepulsionMomentum.core_force,
+    RepulsionMomentum.core_force_shifts_time, RepulsionMomentum.core_chart_gt_amplitude⟩
+
 /-- Regression: on a repulsive layer the gravity-only term is positive. -/
 example {κ ℓ r : ℝ} (hκ : 0 < κ) (hr : 0 < r)
     (hγ : gammaSEqual (ℓ / (2 * r)) < 0) :

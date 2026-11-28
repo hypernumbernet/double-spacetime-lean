@@ -1,5 +1,6 @@
 import DoubleSpacetime.Gravity.LayerForce
 import DoubleSpacetime.Gravity.RelationalMotor
+import DoubleSpacetime.Gravity.ScatteringScale
 
 /-!
 # Position, momentum, and the repulsive layer
@@ -25,6 +26,15 @@ one-axis freeze have a translator that is not the gap of those radii, and their 
 zero. Distinct admissible boosts, one on each shell, leave a rotor. That rotor is not a translator,
 and its mismatch does not have the sign of `γ_s`. No angular momentum is assigned, no shell mass
 is fixed, and `ℓ` stays an input.
+
+The quoted nuclear core `1/2` is the same kind of label. Length `1` lies in the scattering window
+and selects reversal `1/(2 x₁)`, so the sign at `1/2` is negative and the sign on `[1, 2]` is
+positive. That reversal is the first node, a larger radius than `1/2`, and the chart denominator
+vanishes there. A spatial translator places an event on the core and coasts through both radii
+with acceleration zero. Its commutator with the unit boost is a time translation of amplitude
+`1/2`: the event's time coordinate moves and its spatial coordinate stays. The chart term is
+positive and larger than that amplitude. The core is not a turning point of the translator, and
+it is not the chart pole. The reading that the positive term pushes the separation is withdrawn.
 -/
 
 namespace DoubleSpacetime.Gravity.RepulsionMomentum
@@ -540,5 +550,210 @@ theorem separation_accel_at_node :
     deriv (deriv (fun u => separationCoefficient zeroTrans zeroTrans (along1 1) (along1 3)
       u 1)) nodeParameter = 0 :=
   separationCoefficient_accel zeroTrans zeroTrans (along1 1) (along1 3) 1 nodeParameter
+
+/-! ### The nuclear core is a chart label -/
+
+/-- Quoted repulsive-core scale. The same number as `nnCoreScaleFm`. -/
+noncomputable def coreRadius : ℝ := 1 / 2
+
+/-- Length inside the scattering window. The phase at the core is `1`. -/
+def coreLength : ℝ := 1
+
+/-- Reversal selected by `coreLength`: `r₁ = 1/(2 x₁)`. -/
+noncomputable def coreReversal : ℝ := 1 / (2 * resonanceRoot1)
+
+/-- Spatial coast whose coefficient equals the core at parameter `1`. -/
+noncomputable def coreVelocity : TransParams := along1 coreRadius
+
+/-- Spatial coast whose coefficient equals the first node at parameter `1`. -/
+noncomputable def nodeCoast : TransParams := along1 coreReversal
+
+theorem coreReversal_mem_window : 1 / 2 < coreReversal ∧ coreReversal < 1 := by
+  unfold coreReversal
+  have hx1 : resonanceRoot1 < 1 := resonanceRoot1_sharp_bounds.2
+  have hxlo : (14 / 15 : ℝ) < resonanceRoot1 := firstNode_num_window.1
+  have h2 : (0 : ℝ) < 2 * resonanceRoot1 := by
+    positivity
+  constructor
+  · rw [lt_div_iff₀ h2]
+    nlinarith
+  · rw [div_lt_iff₀ h2]
+    nlinarith [hxlo]
+
+theorem coreLength_eq_reversal : lengthOfReversal coreReversal = coreLength := by
+  unfold lengthOfReversal coreReversal coreLength
+  have hx0 : resonanceRoot1 ≠ 0 :=
+    (lt_trans (by positivity) resonanceRoot1_sharp_bounds.1).ne'
+  field_simp [hx0]
+
+theorem core_length_in_window :
+    (14 / 15 : ℝ) < coreLength ∧ coreLength < (19 / 10 : ℝ) := by
+  rw [← coreLength_eq_reversal]
+  exact lengthOfReversal_bounds coreReversal_mem_window.1 coreReversal_mem_window.2
+
+theorem core_scattering_signs : scatteringForceSigns coreReversal :=
+  scatteringForceSigns_of_window coreReversal_mem_window.1 coreReversal_mem_window.2
+
+theorem core_node_is_reversal :
+    layerRadius coreLength resonanceRoot1 = coreReversal := by
+  have h0 : coreReversal ≠ 0 :=
+    ne_of_gt (lt_trans (by norm_num) coreReversal_mem_window.1)
+  rw [← coreLength_eq_reversal]
+  exact reversal_is_first_node h0
+
+theorem core_before_node : coreRadius < layerRadius coreLength resonanceRoot1 := by
+  rw [core_node_is_reversal]
+  exact coreReversal_mem_window.1
+
+theorem core_phase : coreLength / (2 * coreRadius) = 1 := by
+  unfold coreLength coreRadius
+  norm_num
+
+theorem core_phase_repulsive : gammaSEqual (coreLength / (2 * coreRadius)) < 0 := by
+  rw [core_phase]
+  exact gammaSEqual_neg_right_of_first_node
+    ⟨resonanceRoot1_sharp_bounds.2, by linarith [pi_gt_three]⟩
+
+theorem core_node_denominator :
+    gammaSEqual (coreLength / (2 * layerRadius coreLength resonanceRoot1)) = 0 := by
+  rw [core_node_is_reversal, ← coreLength_eq_reversal]
+  unfold lengthOfReversal
+  have hx0 : resonanceRoot1 ≠ 0 :=
+    (lt_trans (by positivity) resonanceRoot1_sharp_bounds.1).ne'
+  have hr0 : coreReversal ≠ 0 :=
+    ne_of_gt (lt_trans (by norm_num) coreReversal_mem_window.1)
+  field_simp [hx0, hr0]
+  exact resonanceRoot1_gammaSEqual_zero
+
+theorem core_at_one :
+    separationCoefficient zeroTrans zeroTrans zeroTrans coreVelocity 1 1 = coreRadius := by
+  unfold separationCoefficient zeroTrans coreVelocity along1
+  simp [coreRadius]
+
+theorem core_speed :
+    deriv (fun s => separationCoefficient zeroTrans zeroTrans zeroTrans coreVelocity s 1) 1 =
+      coreRadius := by
+  rw [(hasDerivAt_separationCoefficient zeroTrans zeroTrans zeroTrans coreVelocity 1 1).deriv]
+  unfold zeroTrans coreVelocity along1 coreRadius
+  simp
+
+theorem core_accel (t : ℝ) :
+    deriv (deriv (fun s =>
+      separationCoefficient zeroTrans zeroTrans zeroTrans coreVelocity s 1)) t = 0 :=
+  separationCoefficient_accel zeroTrans zeroTrans zeroTrans coreVelocity 1 t
+
+theorem node_coast_at_one :
+    separationCoefficient zeroTrans zeroTrans zeroTrans nodeCoast 1 1 = coreReversal := by
+  unfold separationCoefficient zeroTrans nodeCoast along1
+  simp
+
+theorem node_coast_accel (t : ℝ) :
+    deriv (deriv (fun s =>
+      separationCoefficient zeroTrans zeroTrans zeroTrans nodeCoast s 1)) t = 0 :=
+  separationCoefficient_accel zeroTrans zeroTrans zeroTrans nodeCoast 1 t
+
+theorem core_translator_places_event :
+    sandwich (expTrans coreVelocity) (KillingAxis.event ![0, 0, 0, 0]) =
+      KillingAxis.event ![0, coreRadius, 0, 0] := by
+  rw [KillingAxis.sandwich_expTrans_event]
+  congr 1
+  ext μ
+  fin_cases μ <;> simp [coreVelocity, along1, coreRadius]
+
+theorem core_force :
+    motorForceCoefficient ⟨pureBoost 1, coreVelocity⟩ = ![coreRadius, 0, 0, 0] := by
+  simpa [coreVelocity] using boostVelocity_force coreRadius
+
+theorem core_force_shifts_time :
+    sandwich (expTrans ⟨![coreRadius, 0, 0, 0]⟩)
+        (KillingAxis.event ![0, coreRadius, 0, 0]) =
+      KillingAxis.event ![coreRadius, coreRadius, 0, 0] := by
+  rw [KillingAxis.sandwich_expTrans_event]
+  congr 1
+  ext μ
+  fin_cases μ <;> simp [coreRadius]
+
+private theorem gammaSEqual_abs_le_exp {x : ℝ} (hx : 0 ≤ x) :
+    |gammaSEqual x| ≤ exp x := by
+  have hcosh : 0 ≤ cosh x := (cosh_pos x).le
+  have hsinh : 0 ≤ sinh x := sinh_nonneg_iff.mpr hx
+  have h1 : |cosh x * cos x| ≤ cosh x := by
+    rw [abs_mul, abs_of_nonneg hcosh]
+    exact (mul_le_mul_of_nonneg_left (abs_cos_le_one x) hcosh).trans_eq (mul_one _)
+  have h2 : |sinh x * sin x| ≤ sinh x := by
+    rw [abs_mul, abs_of_nonneg hsinh]
+    exact (mul_le_mul_of_nonneg_left (abs_sin_le_one x) hsinh).trans_eq (mul_one _)
+  have hrew : cosh x * cos x - sinh x * sin x =
+      cosh x * cos x + -(sinh x * sin x) := by abel
+  unfold gammaSEqual
+  rw [hrew]
+  calc
+    |cosh x * cos x + -(sinh x * sin x)| ≤
+        |cosh x * cos x| + |-(sinh x * sin x)| := abs_add_le _ _
+    _ = |cosh x * cos x| + |sinh x * sin x| := by rw [abs_neg]
+    _ ≤ cosh x + sinh x := add_le_add h1 h2
+    _ = exp x := cosh_add_sinh x
+
+theorem core_chart_gt_amplitude :
+    coreRadius < gravityLayerTerm 1 coreLength coreRadius := by
+  have hphase : coreLength / (2 * coreRadius) = 1 := core_phase
+  have hγneg : gammaSEqual 1 < 0 := by
+    rw [← hphase]
+    exact core_phase_repulsive
+  have hbound : |gammaSEqual 1| < 3 :=
+    lt_of_le_of_lt (gammaSEqual_abs_le_exp (by norm_num))
+      (lt_trans exp_one_lt_d9 (by norm_num))
+  have hγpos : 0 < |gammaSEqual 1| := abs_pos.mpr hγneg.ne
+  have hdiv : (4 : ℝ) / 3 < 4 / |gammaSEqual 1| :=
+    div_lt_div_of_pos_left (by norm_num) hγpos hbound
+  have heq : gravityLayerTerm 1 coreLength coreRadius = 4 / |gammaSEqual 1| := by
+    unfold gravityLayerTerm
+    rw [hphase]
+    have hr2 : coreRadius ^ 2 = (1 : ℝ) / 4 := by
+      unfold coreRadius
+      norm_num
+    rw [hr2, abs_of_neg hγneg]
+    field_simp [hγneg.ne]
+  have hhalf : coreRadius < (4 : ℝ) / 3 := by
+    unfold coreRadius
+    norm_num
+  linarith
+
+/-- The core scale sits in the scattering window, strictly inside the first node. The spatial
+translator reaches the core and the node with acceleration zero. The commutator is a time
+translation: applied to the event at the core, it changes the time coordinate and leaves the
+spatial coordinate. The chart term is larger than both amplitudes, so it is not that coasting
+speed and not that time shift. -/
+theorem nuclear_core_not_spatial_push :
+    (14 / 15 : ℝ) < coreLength ∧ coreLength < 19 / 10 ∧
+      1 / 2 < coreReversal ∧ coreReversal < 1 ∧
+        scatteringForceSigns coreReversal ∧
+          coreRadius < layerRadius coreLength resonanceRoot1 ∧
+            gammaSEqual (coreLength / (2 * coreRadius)) < 0 ∧
+              gammaSEqual (coreLength / (2 * layerRadius coreLength resonanceRoot1)) = 0 ∧
+                separationCoefficient zeroTrans zeroTrans zeroTrans coreVelocity 1 1 =
+                  coreRadius ∧
+                  deriv (fun s => separationCoefficient zeroTrans zeroTrans zeroTrans
+                    coreVelocity s 1) 1 = coreRadius ∧
+                    deriv (deriv (fun s => separationCoefficient zeroTrans zeroTrans zeroTrans
+                      coreVelocity s 1)) 1 = 0 ∧
+                      separationCoefficient zeroTrans zeroTrans zeroTrans nodeCoast 1 1 =
+                        coreReversal ∧
+                        deriv (deriv (fun s => separationCoefficient zeroTrans zeroTrans
+                          zeroTrans nodeCoast s 1)) 1 = 0 ∧
+                          sandwich (expTrans coreVelocity)
+                              (KillingAxis.event ![0, 0, 0, 0]) =
+                            KillingAxis.event ![0, coreRadius, 0, 0] ∧
+                            motorForceCoefficient ⟨pureBoost 1, coreVelocity⟩ =
+                              ![coreRadius, 0, 0, 0] ∧
+                              sandwich (expTrans ⟨![coreRadius, 0, 0, 0]⟩)
+                                  (KillingAxis.event ![0, coreRadius, 0, 0]) =
+                                KillingAxis.event ![coreRadius, coreRadius, 0, 0] ∧
+                                coreRadius < gravityLayerTerm 1 coreLength coreRadius := by
+  exact ⟨core_length_in_window.1, core_length_in_window.2, coreReversal_mem_window.1,
+    coreReversal_mem_window.2, core_scattering_signs, core_before_node, core_phase_repulsive,
+    core_node_denominator, core_at_one, core_speed, core_accel 1, node_coast_at_one,
+    node_coast_accel 1, core_translator_places_event, core_force, core_force_shifts_time,
+    core_chart_gt_amplitude⟩
 
 end DoubleSpacetime.Gravity.RepulsionMomentum

@@ -10,10 +10,14 @@ import Mathlib.Tactic.Ring
 /-!
 # Scattering signs fix the channel-length window
 
-A slow nucleon pair is repulsive at `1/2` fm and attractive throughout `[1, 2]` fm.
+The equal-scale sign is negative at separation `1/2` and positive throughout `[1, 2]`.
 For a positive reversal that pattern is exactly `1/2 < r₁ < 1`, hence
-`14/15 < ℓ < 19/10`. It does not select a point: `3/5` and `9/10` both match, and
-they place the rapidity wall on opposite sides of `1` fm.
+`14/15 < ℓ < 19/10`. The sign labels the radius. It is not the second derivative of a
+translator: `RepulsionMomentum.nuclear_core_not_spatial_push` takes the length `1` in this
+window, places the core strictly inside the first node, and shows that a spatial translator
+reaches both radii with acceleration zero. The commutator with the unit boost time-shifts the
+event and leaves its spatial coordinate fixed. It does not select a point: `3/5` and `9/10`
+both match, and they place the rapidity wall on opposite sides of `1` fm.
 
 `gammaSEqual` is even, so the opposite length has the same signs. Positivity of `r₁`
 is the choice of a separation, not a consequence of the repulsive sample.
