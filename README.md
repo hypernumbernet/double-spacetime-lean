@@ -1,37 +1,207 @@
 # DoubleSpacetime
 
-The repository was founded to prove classical number theory in Lean 4, as
-an amplification programme for Diophantine conjectures. Its machine-checked
-core is an algebraic bound, a motor calculus, and a shared amplification
-no-go. That core turned out to be useful in physics as well, and is
-developed there as **Double Spacetime Theory** (DST). The work now proceeds
-in both directions, mathematics and physics.
+This repository is the Lean 4 record of **Double Spacetime Theory**. The shared
+object is a motor in the 16-real-dimensional biquaternion algebra
+$\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$
+(not the eight-dimensional direct sum $\mathbb{H}\oplus\mathbb{H}$): a torsion
+rotor times a truncated null translator. The library reads that motor in three
+ways, and the current development is the separation of those readings.
 
-Unconditional Fermat, Beal, abc, the Riemann Hypothesis, Goldbach,
-Polignac, and Collatz remain open. Open work is named as a residual or a
-`*Bridge` proposition. Twelve classical theorems that mathlib does not
-supply at this pin are explicit `axiom`s. The main library has no `sorry`.
-Open targets that still use `sorry` live in [`Goals/`](Goals/), which the
-main library does not import.
+- Against the group unit, body-frame acceleration is the commutator of the two factors.
+- Between two particles, the relative motor is the space, and its body velocity is the momentum.
+- For a shell packet, the Euclidean scalar of the translator is a different number from the Minkowski scalar the rotor preserves.
 
-Where a paper draft and the Lean development disagree, the Lean development
-is the record. A paper title is the title of that source. Checked local
-boundaries live in the module docstrings. This file is the map.
+The same motor embeds integer power sums. Unconditional Fermat, Beal, abc, the
+Riemann Hypothesis, Goldbach, Polignac, and Collatz remain open. Open work is
+named as a residual or a `*Bridge`. Thirteen classical theorems that mathlib
+does not supply at this pin are explicit `axiom`s. The main library has no
+`sorry`. Open targets that still use `sorry` live in [`Goals/`](Goals/), which
+the main library does not import. The work order is
+[`Goals/README.md`](Goals/README.md).
+
+Where a note in the companion repository and this library disagree, the
+library is the record. Checked local boundaries live in the module docstrings.
+This file is the map.
 
 Entry point for the Diophantine path:
 [`DoubleSpacetime/Basic.lean`](DoubleSpacetime/Basic.lean)
 (`import DoubleSpacetime.Basic`). Gravity and four-valued logic are parallel
 tracks. Their barrels are not re-exported from `Basic`. The root
 [`DoubleSpacetime.lean`](DoubleSpacetime.lean) imports `Basic` and `Gravity`
-together.
+together. [`site/`](site/index.html) is a plain-language introduction and adds
+no claim.
+
+## The motor
+
+A motor is a torsion rotor times a truncated null translator,
+$M = R\,(1 + \Omega_{\mathrm{trans}})$.
+Translators truncate,
+$\exp(\Omega_{\mathrm{trans}}) = 1 + \Omega_{\mathrm{trans}}$,
+and they multiply by adding coefficients. The group unit is the reference of
+this factorization. Its unsigned mass vanishes. It is the reference, and the
+translator coefficient reads one motor against that reference.
+
+On the written flow the mismatch is the product $J = \delta\sigma/2$.
+Stiffness, unsigned mass, and free fall are three quantities. The written lag
+$-m\delta$ grows linearly because the written mismatch accelerates by zero.
+The written action refuses $\ddot\delta + m\delta = 0$. The flow stays in the
+admissible cone for every time only at a resting aligned rapidity in
+$[0, \pi/2]$.
+
+### Against the unit
+
+[`MotorForce.lean`](DoubleSpacetime/Gravity/MotorForce.lean).
+Position and movement of one motor against the unit are the path `motorPath`,
+a torsion rotor times $1 + t\,\Omega_{\mathrm{trans}}$. The translator
+coefficient is linear in the flow parameter, so its acceleration vanishes.
+The body velocity is $\tilde M \dot M$. Its derivative, the commutator
+$[\Omega_{\mathrm{torsion}}, \Omega_{\mathrm{trans}}]$,
+is the body-frame acceleration. That bivector does not depend on the flow
+parameter, and it is not the particle's torsional mismatch $J$. The Minkowski
+square of the body velocity is quadratic in the parameter. The field law still
+selects the generator from the separation. Once the generator is fixed, the
+motor clock does not multiply the commutator. Reading the exterior rate
+$r_s/(2r^2)$ off the translator clock applies the field law a second time.
+
+[`MotorAdvance.lean`](DoubleSpacetime/Gravity/MotorAdvance.lean).
+Time advance keeps that generator. On axis 0 the accumulated common rapidity
+and the accumulated mismatch are linear, and both accelerations vanish. The
+body velocity keeps the unscaled torsion. The written flow agrees on the free
+mismatch and sources the common rapidity. The two common accelerations agree
+at every parameter only when the lag vanishes. Reading the advanced rotor back
+as a torsion rate multiplies the commutator by the parameter. Reading the
+advanced rotor and the advanced translator back as a new generator multiplies
+it by the square of the parameter.
+
+### Between two particles
+
+[`RelationalMotor.lean`](DoubleSpacetime/Gravity/RelationalMotor.lean).
+One `motorPath` cannot place two particles, because the unit is not a massive
+particle. A particle off the unit is the same rotor times a translator that
+carries an initial coefficient. Space between two particles is
+$\mathrm{reverse}(M_a)\, M_b$.
+A shared rotor cancels in that motor, and each particle keeps its own
+mismatch. The translator that remains is the difference of the initial
+coefficients plus the flow parameter times the difference of the velocity
+coefficients. Particles that share a velocity keep that difference fixed,
+while each coefficient against the unit keeps moving. The commutator of the
+joining translator vanishes. That zero leaves both mismatches in place. The
+two commutators against the unit may differ.
+
+Distinct torsions do not cancel. Two pure boosts leave the rotor of the
+rapidity difference, and its mismatch is not the difference of the two
+mismatches. The body velocity of a shared relative motor is the translator of
+the velocity difference, so the commutator in that space is zero. The
+difference of the body velocities against the unit keeps the commutator of the
+cancelled shared torsion with the relative velocity. That commutator is the
+difference of the commutators against the unit, and it is not a generator of
+the space. Relations compose through a third particle. On one worldline, the
+translator that joins two parameters is the earlier translation conjugated by
+the relative rotor.
+
+[`RepulsionMomentum.lean`](DoubleSpacetime/Gravity/RepulsionMomentum.lean).
+On that relative motor the separation coefficient is the position and the
+body velocity is the momentum. Speeds `1` and `3` on one boost give
+coefficient `2t`. The input $\ell = 4$ reads the phases `1` and `1/2`, which
+lie on opposite sides of the first equal-scale node, so the chart term
+changes sign. The relational momentum keeps Minkowski square `4` and does not
+accelerate. The commutator is the time translation $N_0$, and $1 + s N_0$
+fixes the spatial legs, so the torsion-star labels at radii `2` and `4` stay.
+The witness momentum is null at parameter `1` and timelike at the first node,
+where the coasting phase arrives with acceleration zero.
+
+The repulsive layer is the sign of $\gamma_s$. A positive chart term labels
+the radius. On this sample the separation accelerates by zero, so the label
+is not a push of the separation. Length `1` selects the reversal
+$1/(2x_1)$ inside $(1/2, 1)$. The quoted core `1/2` lies strictly inside that
+node. A spatial translator reaches both radii with acceleration zero, and its
+commutator with the unit boost time-shifts the event at the core while the
+spatial coordinate stays. The chart term is larger than that amplitude. The
+core is not a turning point and not the chart pole. Two comoving particles on
+the shared one-axis freeze have translator coefficient `1`, not that gap, and
+body velocity `0`. Distinct admissible shell boosts leave a rotor, whose
+mismatch is not $\gamma_s$. No angular momentum is assigned, and $\ell$ stays
+an input.
+
+### What a packet reads
+
+The quantum layer of [`Logic.lean`](DoubleSpacetime/Logic.lean) reads the same
+split. A shell packet reads the Euclidean sum $\sum \delta_\mu \lambda^\mu$.
+`translatorInformation` is the phase Fisher information times the square of
+that sum. The rotor's sandwich preserves the Minkowski contraction
+$\eta(\delta, \lambda)$ and the square $Q(\lambda)$. The signed scalars agree
+for every translator exactly when the time slot $\delta^0\lambda^0$ vanishes.
+$J$ and $M$ are neither scalar.
+
+[`PositionLaw.lean`](DoubleSpacetime/Logic/Quantum/PositionLaw.lean)
+reverses the translator's time coefficient. That reversal swaps the two
+scalars and preserves $Q$. The biquaternion dual sends a boost to a rotation
+and does not preserve the null ideal, so it does not act on the positional
+scalar. Translators add their positional scalars, and the information gains
+the cross term.
+
+[`MasslessSpeed.lean`](DoubleSpacetime/Logic/Quantum/MasslessSpeed.lean).
+Coordinate speed equals `1` exactly when the time coefficient is nonzero and
+$Q$ vanishes. Unsigned mass $M = 0$ is the identity rotor and does not
+constrain $\lambda$. A pure time translator on that rotor is at rest. The
+mass that sets a carrier's speed is the Minkowski mass of a four-momentum on
+the Dirac shell $Q(p) = -m^2$. For $p^0 \ne 0$ that speed is `1` exactly when
+$m = 0$. The packet does not read this ratio. It reads the Euclidean phase of
+the relative momentum. Two future momenta on one shell have a relative
+momentum that is never timelike. For $m \ne 0$ and $p \ne q$ the positional
+fringe stays below light speed. For $m = 0$ the fringe has speed `1` exactly
+when the two momenta are distinct positive multiples of one null vector.
+
+[`ShellPosition.lean`](DoubleSpacetime/Logic/Quantum/ShellPosition.lean).
+An equal-scale shell is the node $\tanh x \cdot \tan x = 1$. On one axis that
+node is a torsion rotor with $J = 0$, and the unsigned mass is the square of
+the rapidity. The length $\ell$ is not derived, and the node is not a Bohr
+radius. Vanishing $J$ is not agreement of the two sectors on position. The
+dual factor fixes $N_0$ and $N_1$, so it leaves the positional scalar of every
+translator fixed. The usual factor is the boost in that plane, and it moves
+the scalar. At the first node the rapidity is nonzero. On the mass-3
+mean-rest packet the unit $N_1$ translator is read as $-8$ by the dual factor
+and as $-8\cosh\alpha$ by the shell motor. A pure time translator is unread
+by the packet, and the shell motor reads it as $-8\sinh\alpha$.
+
+The chain of Fisher readings that leads here is indexed in
+[`Goals/README.md`](Goals/README.md) under closed items, from
+`PositionInformation` through `MotorReading`.
+
+## Open order
+
+[`Goals/README.md`](Goals/README.md) is the work order. The current development
+reads one motor in three ways, and each reading is a theorem, so none of the
+three is an open Goal. Against the unit, body-frame acceleration is the
+commutator. Between two particles, the relative motor is the space and its
+body velocity is the momentum; the chart term labels the radius, and the
+quoted core is not a turning point of that separation. A shell packet reads
+the Euclidean scalar of the translator, a different number from the Minkowski
+scalar the rotor preserves. A later statement that uses one of these objects
+as another is a refusal.
+
+Twelve `sorry`s remain, all Diophantine. They are a catalogue, not this
+development. Inside it, `FermatMixedMotorOddPrimeResidual` is still the
+DST-native reduction: the odd prime face $n \ge 5$ of the mixed-motor
+residual. Exponents divisible by `3` or by `4` are mathlib, so the full
+residual follows from that face. The six Beal leaves follow it. Importing a
+further classical theorem to narrow a leaf updates the index.
+`AbcModularBridge` and `RiemannAdmissibleBridge` sit behind the motor
+residual. The Collatz, Goldbach, and Polignac bridges are equivalent to their
+conjectures, so the finite certificates do not shrink them.
+
+A physics aim is not a Lean goal until the main library defines its `Prop`,
+and that object has to be none of the three readings. A Kerr window, a
+closed-form evolution, a dual Hilbert lift beyond the packet reading, a
+forced trajectory of $J$, and a phase velocity stay off the work order.
+`massive_fringe_below_light` keeps the positional fringe of a massive packet
+below light speed, so that fringe is not the phase velocity. Channel length
+and $a_0$ stay refused. $G$ and $\alpha$ stay underived.
 
 ## Double Spacetime Theory
 
 DST refuses a single shared spacetime continuum. Each massive particle
-carries its own pair of Minkowski structures inside the
-16-real-dimensional biquaternion algebra
-$\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$
-(not the eight-dimensional direct sum $\mathbb{H}\oplus\mathbb{H}$):
+carries its own pair of Minkowski structures inside $\mathrm{Cl}(3,1)$:
 
 - **usual** spacetime, basis $(j, kI, kJ, kK)$, hyperbolic and not compact
 - **dual** spacetime, basis $(k, jI, jJ, jK)$, compact
@@ -51,10 +221,7 @@ $M = \tfrac12\sum_a(\alpha_a^2 + \beta_a^2)$. The normalised height is
 $J_{\mathrm{norm}} = J / (3\pi^2/8)$, so $|J_{\mathrm{norm}}| \le 1$ is
 the same statement as $|J| \le 3\pi^2/8$. Vanishing $J$ does not force
 $\Omega = 1$: there is a balanced massive seed with $J = 0$, $M > 0$, and
-$\Omega \ne 1$. Stiffness, unsigned mass, and free fall are three
-quantities. The written force in the rapidity channels is the lag
-$-m\delta$. On that flow $J = \delta\sigma/2$, so $J$ records the product
-of the lag and the common rapidity.
+$\Omega \ne 1$.
 
 Translation comes from projective geometric algebra $G(3,1,1)$: one null
 vector, ten bivector generators, and motors $M = RT$. The ten bivectors are
@@ -64,27 +231,19 @@ motors for which the two disagree. They share a 3-jet with the third-order
 Baker–Campbell–Hausdorff exponential. PGA keeps $J$ as the internal
 mismatch and puts the direction of gravity on a motor.
 
-- The static Killing element is a pure boost of rate $\kappa$ displaced by
-  a null translator of coefficient $\nu$, so the axis sits at
-  $\ell = \nu/\kappa$. A body released from rest accelerates toward that
-  axis. Conjugation by a translator leaves the Lorentz part fixed, and
-  therefore leaves $J$ fixed, while the translator coefficient shifts by
-  the Lorentz action of the displacement. The same value of $J$ does not
-  determine the teleparallel scalar $T$, and $J$ is not a dimensionful
-  coupling.
-- Along a fixed generator the body-frame acceleration is the commutator
-  $[\Omega_{\mathrm{torsion}}, \Omega_{\mathrm{trans}}]$. That bivector
-  does not depend on the flow parameter, and it is not $J$. The exterior
-  rate $r_s/(2r^2)$ is selected from the separation. Once the generator is
-  fixed, the motor clock does not multiply the commutator.
-- The extended scalar $J_5 = J + \tfrac12\,\eta(\lambda,\lambda)$ adds the
-  Minkowski square of the translator. A spatial translation makes $|J_5|$
-  arbitrarily large, so $J_5$ is not a gravitational charge. It equals $J$
-  when the translator vanishes.
+The static Killing element is a pure boost of rate $\kappa$ displaced by a
+null translator of coefficient $\nu$, so the axis sits at $\ell = \nu/\kappa$.
+A body released from rest accelerates toward that axis. Conjugation by a
+translator leaves the Lorentz part fixed, and therefore leaves $J$ fixed,
+while the translator coefficient shifts by the Lorentz action of the
+displacement. The same value of $J$ does not determine the teleparallel
+scalar $T$, and $J$ is not a dimensionful coupling. The extended scalar
+$J_5 = J + \tfrac12\,\eta(\lambda,\lambda)$ adds the Minkowski square of the
+translator. A spatial translation makes $|J_5|$ arbitrarily large, so $J_5$
+is not a gravitational charge. It equals $J$ when the translator vanishes.
 
-Physics: [`papers/double-spacetime-theory.tex`](papers/double-spacetime-theory.tex).
-Motors and the direction of gravity:
-[`papers/dst-pga.tex`](papers/dst-pga.tex).
+The parent note and the projective note live in the companion repository
+named under [Sources](#sources).
 
 ## Tracks
 
@@ -92,8 +251,8 @@ Motors and the direction of gravity:
 | --- | --- |
 | `DoubleSpacetime.Basic` | Diophantine path: algebra, integer embedding, amplification, problem layers |
 | `DoubleSpacetime.Algebra` | Algebra only. Gravity and logic stay out |
-| `DoubleSpacetime.Gravity` | Chart, scales, dual-rotor dynamics, signed force, Faraday, control |
-| `DoubleSpacetime.Logic` | Four-valued logic (D4L) and the dual Hilbert layer |
+| `DoubleSpacetime.Gravity` | Chart, scales, the motor readings above, dual-rotor dynamics, Faraday, control |
+| `DoubleSpacetime.Logic` | Four-valued logic (D4L) and the dual Hilbert layer, including the packet reading |
 
 `Theorems.BealRegime` is compiled through
 [`FoundationRegression.lean`](DoubleSpacetime/FoundationRegression.lean)
@@ -102,16 +261,14 @@ belongs in `Logic.Example.BealRegime` and does not promote classical Beal.
 
 ## Algebraic core
 
-Proved in [`DoubleSpacetime/Algebra.lean`](DoubleSpacetime/Algebra.lean) and
-[`papers/discrete-dual-spacetime.tex`](papers/discrete-dual-spacetime.tex).
+Proved in [`DoubleSpacetime/Algebra.lean`](DoubleSpacetime/Algebra.lean).
+The companion note is `discrete-dual-spacetime`.
 
 - Duality is a complex structure on the Lorentz sector: every boost is the
   dual of a rotation, and duality reverses $J$ while preserving $M$.
-- A null translator truncates,
-  $\exp(\Omega_{\mathrm{trans}}) = 1 + \Omega_{\mathrm{trans}}$, and
-  translators multiply by adding coefficients. Sandwich conjugation sends
-  translators to translators. A pure boost scales the null coefficients
-  diagonally.
+- A null translator truncates, and translators multiply by adding
+  coefficients. Sandwich conjugation sends translators to translators. A
+  pure boost scales the null coefficients diagonally.
 - The admissible cone is nonnegative rapidities with
   $\alpha_a + \beta_a \le \pi/2$ on each axis, and
   $|J_{\mathrm{norm}}| \le 1$ on that cone. The bound is sharp.
@@ -131,9 +288,11 @@ argument does not depend on which equation produced the seed.
 Integers embed into PGA motors by rotors and null translators. A power-sum
 relation becomes `powerSumMotor = 1`. Dual-spacetime rapidities are
 discretised to $(\mathbb{Z}/N\mathbb{Z})^6$, so each problem is a search
-over an admissible lattice. Sources:
-[`DoubleSpacetime/Framework/`](DoubleSpacetime/Framework/) and
-[`papers/dst-diophantine.tex`](papers/dst-diophantine.tex).
+over an admissible lattice. The live Fermat route is the mixed motor of the
+section above: a positive solution of degree $n \ge 3$ is mixed, and the open
+face says a mixed motor is not a positive power sum. Sources:
+[`DoubleSpacetime/Framework/`](DoubleSpacetime/Framework/). The companion note
+is `dst-diophantine`.
 
 | Layer | Content | Status |
 | --- | --- | --- |
@@ -240,11 +399,11 @@ and says nothing about the complement.
 | Collatz | Every $n \le 2^{20}$ reaches $1$ |
 | Riemann rational grid | Denominator $\le 20$ |
 
-## Gravity
+## The rest of the gravity barrel
 
 Parallel track, barrel [`DoubleSpacetime/Gravity.lean`](DoubleSpacetime/Gravity.lean).
-The module docstring there is the index. Each submodule docstring is the
-checked local map. Regression examples live in
+The module docstring there is the index of every submodule. The motor
+readings are the section above. Regression examples live in
 [`Gravity/Regression.lean`](DoubleSpacetime/Gravity/Regression.lean) and
 add no claim. Algebraic $J$ is the internal mismatch of one particle. The
 direction of free fall is the displaced Killing motor, and the body-frame
@@ -255,11 +414,9 @@ Weitzenböck density $T$ and not a dimensionful coupling.
 
 On the diagonal radial coframe the vacuum condition freezes the
 teleparallel quadratic at the flat spherical value $-2/r^2$ and selects
-$A = 1 - r_s/r$. The same value of $J$ does not determine $T$. The static
-Killing field is a pure boost about an axis displaced inward by $\ell$.
-A body released from rest accelerates toward that axis. On the exterior
-the powers of the speed cancel and $d^2 r/d\tau^2 = -r_s/(2r^2)$. One
-integration recovers $(dr/d\tau)^2 = E^2 - A$.
+$A = 1 - r_s/r$. The same value of $J$ does not determine $T$. On the
+exterior the powers of the speed cancel and $d^2 r/d\tau^2 = -r_s/(2r^2)$.
+One integration recovers $(dr/d\tau)^2 = E^2 - A$.
 
 Two classical windows are proved from external elements, and they do not
 derive $G$:
@@ -274,6 +431,12 @@ A ray below the photon-sphere value has no turning point on the classical
 exterior. On either recorded admissible ceiling the same ray turns inside
 the freeze and returns (`PhotonReturn`).
 
+[`Kerr.lean`](DoubleSpacetime/Gravity/Kerr.lean) induces the Kerr metric on
+$\Sigma > 0$ and $\Delta > 0$. Zero spin returns exterior Schwarzschild.
+The cross term is not a pure azimuthal boost. The horizon $\Delta = 0$ is
+not claimed. A named window on that chart, frame dragging or equatorial
+perihelion, would be a chart window and stays off the work order.
+
 ### Scales that stay inputs
 
 `SI` holds external rational stand-ins. Comparing $c$ with $G$ does not
@@ -283,11 +446,7 @@ form a one-way horizon $A = 0$ on that chart.
 Scattering signs fix a window and refuse a point. A negative sign at $1/2$ and
 a positive sign on $[1, 2]$ are exactly $1/2 < r_1 < 1$, so
 $14/15 < \ell < 19/10$. The sign labels the radius. Length $1$ selects
-$r_1 = 1/(2x_1)$, the core lies strictly inside that node, and a spatial
-translator reaches both with acceleration zero. The commutator time-shifts
-the event and leaves the spatial coordinate fixed. Every radius whose phase ignores $\ell$ cancels
-$\ell$. Equating $\ell$ to the charged-pion Compton stand-in selects one
-reversal scale in $(1/2, 1)$. Channel theorems still take $r_1$ as an
+$r_1 = 1/(2x_1)$. Channel theorems still take $r_1$ as an
 input (`SignReversal`, `ScatteringScale`, `StrongChannel`, `LengthRule`).
 
 On the three-sphere, $v^2 = (GM/R)\, f(r/R)$ (`CompactS3`). Laying the
@@ -295,77 +454,14 @@ same period along the dual direction gives
 $g = \sqrt{a_0 g_N}\,\coth\sqrt{a_0/g_N}$ and $v^4 = GMa_0$
 (`DualImage`). The acceleration $a_0$ is an input. $G$, $a_0$, $\alpha$,
 and one value of $\ell$ stay underived. No numerical baryon yield is
-derived.
+derived. `GalaxyCurve` refuses `dst_derives_a0`.
 
-### Particles, force, and channels
+### Channels and shells
 
 [`DualRotorDynamics.lean`](DoubleSpacetime/Gravity/DualRotorDynamics.lean)
 is the Euler–Lagrange system of the written opposite-sign density. In the
 sum and difference channels the mismatch is free and the common rapidity
-is sourced. Stiffness, unsigned mass, and free fall are three different
-quantities. The note is
-[`papers/dst-dynamic-equation.tex`](papers/dst-dynamic-equation.tex).
-
-Position and movement are the motor path, a torsion rotor times the
-truncated translator. Along a fixed generator the body-frame acceleration
-is the commutator of those two parts, and that bivector does not depend on
-the flow parameter (`MotorForce`). It is not the particle's torsional
-mismatch. The translator coefficient is linear in the parameter, so its
-acceleration vanishes. What grows linearly is the body-frame translational
-velocity. The written lag force `-m δ(t)` grows the same way, because the
-written mismatch accelerates by zero, and it is not this commutator.
-Reading the exterior rate `rₛ/(2r²)` off the translator clock applies the
-field law a second time. The field law still selects the generator from
-the separation. The motor clock does not multiply the commutator.
-
-Time advance keeps that generator (`MotorAdvance`). The rotor factor is
-the torsion scaled by the flow parameter, so on axis 0 the accumulated
-common rapidity and the accumulated mismatch are linear, and both
-accelerations vanish. The body velocity keeps the unscaled torsion. The
-written flow agrees on the free mismatch and sources the common rapidity;
-the two common accelerations agree at every parameter only when the lag
-vanishes. The oscillator and the runaway leave the common rapidity
-inertial and accelerate the mismatch. Reading the advanced rotor back as
-a torsion rate multiplies the commutator by the parameter. Reading the
-advanced rotor and the advanced translator back as a new generator
-multiplies it by the square of the parameter.
-
-That translator coefficient reads one motor against the group unit. The unit
-is the reference of the factorization, not a massive particle, so one
-`motorPath` cannot place two particles. A particle off the unit is the same
-rotor times a translator that carries an initial coefficient
-(`RelationalMotor`). Space between two particles is the motor from one to
-the other. A shared rotor cancels in that motor, and each particle keeps its
-own mismatch. The translator that remains is the difference of the initial
-coefficients plus the flow parameter times the difference of the velocity
-coefficients. Particles that share a velocity keep that difference fixed,
-while each coefficient against the unit keeps moving. The commutator of the
-joining translator vanishes. That zero does not delete either mismatch, and
-the two commutators against the unit need not vanish. Distinct torsions do
-not cancel: two pure boosts leave the rotor of the rapidity difference, and
-its mismatch is not the difference of the two mismatches. The body velocity
-of a shared relative motor is the translator of the velocity difference, so
-the commutator in that space is zero. The difference of the body velocities
-against the unit keeps the commutator of the cancelled shared torsion with
-the relative velocity. That commutator is the difference of the commutators
-against the unit, and it is not a generator of the space. Relations compose
-through a third particle. On one worldline, the translator that joins two
-parameters is not the difference of the coefficients against the unit: the
-relative rotor conjugates the earlier translation.
-
-On that relative motor the separation coefficient is the position and the body
-velocity is the momentum (`RepulsionMomentum`). Speeds `1` and `3` on one
-boost give coefficient `2t`. The input `ℓ = 4` reads the phases `1` and
-`1/2`, which lie on opposite sides of the first equal-scale node, so the
-chart term changes sign. The relational momentum keeps Minkowski square `4`
-and does not accelerate. The commutator is the time translation $N_0$, and
-$1 + s N_0$ fixes the spatial legs, so the torsion-star labels at radii $2$
-and $4$ stay. The witness momentum is null at parameter $1$ and timelike at
-the first node, where the coasting phase arrives with acceleration zero. A
-positive chart term labels the radius. At the quoted core $1/2$, read with
-length $1$, that label is larger than the coasting speed and larger than the
-time-translation amplitude, and the spatial coordinate of the event stays.
-No angular momentum is assigned.
+is sourced. The companion note is `dst-dynamic-equation`.
 
 On the equal-scale locus the electromagnetic force is the Coulomb force
 divided by the interference factor $\gamma_s$. The sign of $\gamma_s$ is
@@ -380,8 +476,10 @@ An unlike pair exerts both channel terms at every separation. Vanishing
 of that pair force does not depend on the separation (`BothChannels`).
 The counts $2$, $8$, $18$, and $32$ are two chiral seats on directional
 patterns through degrees $0$ through $3$. They are not indices of the
-nodes of $\gamma_s$, and they are not spectroscopic labels. The note is
-[`papers/dst-electron-shell.tex`](papers/dst-electron-shell.tex).
+nodes of $\gamma_s$, and they are not spectroscopic labels. The gravity-only
+term on a finite set is `LayerForce`: positive where $\gamma_s < 0$, summed
+along the separations. $\ell$ and $G$ stay inputs. The companion notes are
+`dst-electron-shell` and `dst-strong-interaction`.
 
 ### Faraday and dual-only control
 
@@ -399,18 +497,22 @@ $$
 
 The exact image of the cone is the three-lobed envelope of
 [`ControlDomain.lean`](DoubleSpacetime/Gravity/ControlDomain.lean). A
-dual-only motion meets that envelope at most once.
+dual-only motion meets that envelope at most once. A neutral configuration
+weighs at most $5\pi^2/16$. Past the free-sitting mass $3\pi^2/16$ the
+cheapest neutral hold is $2m$ times the excess. A circular potential lowers
+the mean of $J$ by a helicity-even ponderomotive, at most $\pi^2/32$ on a
+cycle that stays in the cone. No helicity-odd drive of $J$ is derived.
 
 No theorem in this track asserts `dst_derives_G`, `dst_derives_a0`,
 `dst_derives_alpha_s`, `dst_derives_lambda`, Maxwell's equations, a
 Weinberg angle, $W$ or $Z$ masses, a chiral $\mathrm{SU}(2)$ symmetry of
-a fixed projector, a $V$–$A$ coupling, a helicity-odd drive of $J$, or a
-numerical baryon yield.
+a fixed projector, a $V$–$A$ coupling, a helicity-odd drive of $J$, a
+phase velocity, or a numerical baryon yield.
 
 ## Four-valued logic
 
 Parallel track, barrel [`DoubleSpacetime/Logic.lean`](DoubleSpacetime/Logic.lean).
-The note is [`papers/dst-4-valued-logic.tex`](papers/dst-4-valued-logic.tex).
+The companion note is `dst-4-valued-logic`.
 
 A proposition is an admissible torsion configuration. Collapse of
 $J_{\mathrm{norm}} \in [-1,1]$ yields four labels
@@ -429,15 +531,14 @@ status boards in `Logic/Example/` label closed slices, diagnostic
 bridges, and live residuals differently. The boards do not entail the
 classical conjectures.
 
-`Logic/Quantum/` is the same logic, not a separate physics track. The
-notes are [`papers/dst-de-broglie-wave.tex`](papers/dst-de-broglie-wave.tex)
-and [`papers/dst-quantum-gravity.tex`](papers/dst-quantum-gravity.tex).
-The dual rotor is $\mathrm{SU}(2)$. A unit-determinant total rotor
-preserves the mass. A joint state of two dual spinors has invariant
-$\det\Psi$, which vanishes exactly on product states, and the singlet
-reaches the CHSH value $2\sqrt{2}$. The layer does not produce a mass
-from torsion. A finite discrete rotor image is not a count of
-generations.
+`Logic/Quantum/` is the same logic. The packet reading of a motor is the
+section [What a packet reads](#what-a-packet-reads). The dual rotor is
+$\mathrm{SU}(2)$. A unit-determinant total rotor preserves the mass. A joint
+state of two dual spinors has invariant $\det\Psi$, which vanishes exactly
+on product states, and the singlet reaches the CHSH value $2\sqrt{2}$. The
+layer does not produce a mass from torsion. A finite discrete rotor image
+is not a count of generations. The companion notes are `dst-de-broglie-wave`
+and `dst-quantum-gravity`.
 
 ## Repository layout
 
@@ -452,40 +553,47 @@ DoubleSpacetime/
   Theorems/                    Problem layers, thirteen axioms, finite certificates
   FoundationRegression.lean    CI-facing examples, including the Beal atlas
   Gravity.lean                 Gravity barrel and module index
-  Gravity/                     Chart, scales, dynamics, force, Faraday, control
+  Gravity/                     Chart, the motor readings, scales, dynamics, Faraday, control
   Logic.lean                   D4L barrel
-  Logic/                       D4L, and Logic/Quantum
+  Logic/                       D4L, and Logic/Quantum (the packet reading)
 Goals/                         Open targets. Sorry allowed. Not imported by the library
-papers/                        English sources
-papers/japanese/               Japanese counterparts, luatexja
+site/                          Plain-language introduction. Adds no claim
 ```
 
-## Papers
+English and Japanese notes live in the companion repository, not in this tree.
 
-English sources live in [`papers/`](papers/). Each one has a Japanese
-counterpart in [`papers/japanese/`](papers/japanese/), with the same claims
-and the file name `<stem>-ja.tex`. Hosted PDFs are in
+## Sources
+
+Notes live in
 [hypernumbernet/double-spacetime-doc](https://github.com/hypernumbernet/double-spacetime-doc).
-Both languages compile with LuaLaTeX from the directory that contains the
-source. Japanese sources load `luatexja`.
+English sources are at the repository root. Each one has a Japanese
+counterpart in `japanese/`, with the same claims and the file name
+`<stem>-ja.tex`. Both languages compile with LuaLaTeX from the directory
+that contains the source. Japanese sources load `luatexja`. A title there
+is the title of that note. This library is the record when the two disagree.
+
+The notes below are the ones this map refers to. Further notes in that
+repository, including astrophysical readings and arithmetic sketches, are
+not theorems of this library and are not indexed here.
 
 | Track | Source | Subject |
 | --- | --- | --- |
-| Gravity | [`double-spacetime-theory.tex`](papers/double-spacetime-theory.tex) | Gravity as torsion between usual and dual spacetime |
-| Gravity | [`discrete-dual-spacetime.tex`](papers/discrete-dual-spacetime.tex) | Admissible ceiling and the finite discrete rotor image |
-| Gravity | [`dst-pga.tex`](papers/dst-pga.tex) | Duality, null translations, motors, and the direction of gravity |
-| Gravity | [`dst-galactic-rotation.tex`](papers/dst-galactic-rotation.tex) | Dual-direction images of a spherical source. The acceleration $a_0$ is an input |
-| Gravity | [`dst-3-sphere-log.tex`](papers/dst-3-sphere-log.tex) | Log chart of the three-sphere |
-| Gravity | [`dst-dynamic-equation.tex`](papers/dst-dynamic-equation.tex) | Written action, free mismatch, neighbouring oscillator |
-| Gravity | [`dst-electron-shell.tex`](papers/dst-electron-shell.tex) | Signed electrostatic force, seats, bonds, and the enclosure spectrum |
-| Gravity | [`dst-strong-interaction.tex`](papers/dst-strong-interaction.tex) | Repulsive layer, the rapidity threshold, and seat counts |
-| Gravity | [`dst-cold-fusion.tex`](papers/dst-cold-fusion.tex) | Restoring seat of a like pair in an octahedral cage |
-| Gravity | [`dst-beta-decay.tex`](papers/dst-beta-decay.tex) | Neutron $\beta$ decay as replacement of rotor class |
-| Gravity | [`dst-gravitational-lensing.tex`](papers/dst-gravitational-lensing.tex) | Torsion stars and the return of a captured ray |
-| Diophantine | [`dst-diophantine.tex`](papers/dst-diophantine.tex) | Amplification programme. The live residuals and bridges above remain open |
-| Logic | [`dst-4-valued-logic.tex`](papers/dst-4-valued-logic.tex) | Four labels, amplitudes, and the dual Hilbert layer |
-| Logic | [`dst-de-broglie-wave.tex`](papers/dst-de-broglie-wave.tex) | Dual-rotor phase lag |
-| Logic | [`dst-quantum-gravity.tex`](papers/dst-quantum-gravity.tex) | Dirac spinor, two-spinor invariant, and torsional mismatch |
+| Gravity | [`double-spacetime-theory.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/double-spacetime-theory.tex) | Gravity as torsion between usual and dual spacetime |
+| Gravity | [`discrete-dual-spacetime.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/discrete-dual-spacetime.tex) | Admissible ceiling and the finite discrete rotor image |
+| Gravity | [`dst-pga.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-pga.tex) | Duality, null translations, motors, and the direction of gravity |
+| Gravity | [`dst-galactic-rotation.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-galactic-rotation.tex) | Dual-direction images of a spherical source. The acceleration $a_0$ is an input |
+| Gravity | [`dst-3-sphere-log.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-3-sphere-log.tex) | Log chart of the three-sphere |
+| Gravity | [`dst-dynamic-equation.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-dynamic-equation.tex) | Written action, free mismatch, neighbouring oscillator |
+| Gravity | [`dst-electron-shell.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-electron-shell.tex) | Signed electrostatic force, seats, bonds, and the enclosure spectrum |
+| Gravity | [`dst-strong-interaction.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-strong-interaction.tex) | Repulsive layer, the rapidity threshold, and seat counts |
+| Gravity | [`dst-cold-fusion.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-cold-fusion.tex) | Restoring seat of a like pair in an octahedral cage |
+| Gravity | [`dst-beta-decay.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-beta-decay.tex) | Neutron $\beta$ decay as replacement of rotor class |
+| Gravity | [`dst-gravitational-lensing.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-gravitational-lensing.tex) | Torsion stars and the return of a captured ray |
+| Gravity | [`dst-warp.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-warp.tex) | A phase velocity above the null speed. The sentence is not a theorem. No phase velocity is defined in this library |
+| Diophantine | [`dst-diophantine.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-diophantine.tex) | Amplification programme. The live residuals and bridges above remain open |
+| Logic | [`dst-4-valued-logic.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-4-valued-logic.tex) | Four labels, amplitudes, and the dual Hilbert layer |
+| Logic | [`dst-de-broglie-wave.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-de-broglie-wave.tex) | Dual-rotor phase lag |
+| Logic | [`dst-quantum-gravity.tex`](https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-quantum-gravity.tex) | Dirac spinor, two-spinor invariant, and torsional mismatch |
 
 ## Build
 

@@ -8,8 +8,11 @@ set_option linter.style.whitespace false
 # Goals barrel — open target statements for the DST programme.
 
 Imports the main library only; the main library must never import `Goals`.
-Sorry stays on the live leaves and the bridges.
+Sorry stays on the Diophantine leaves and the bridges.
 Headline conjectures are sorry-free assemblies of those leaves.
+The three readings of one motor are proved in the main library and are not
+restated here: the commutator against the unit, the separation between two
+particles, and the packet's Euclidean scalar.
 Closed physics (Mercury, solar deflection, the pion selector, the Coulomb
 hydrogen ladder, the Kerr coframe, and the Newton–Wigner refusal) is not
 restated here.
