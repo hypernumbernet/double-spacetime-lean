@@ -107,6 +107,7 @@ import DoubleSpacetime.Gravity.OffEquator
 import DoubleSpacetime.Gravity.DegenerateSandwich
 import DoubleSpacetime.Gravity.KillingTransport
 import DoubleSpacetime.Gravity.MotorForce
+import DoubleSpacetime.Gravity.MotorWorldline
 import DoubleSpacetime.Gravity.MotorAdvance
 import DoubleSpacetime.Gravity.RelationalMotor
 import DoubleSpacetime.Gravity.CurvedTransport
@@ -231,6 +232,16 @@ example (μ : Fin 4) (t : ℝ) :
     deriv (deriv (fun s => MotorForce.translatorCoefficient MotorForce.boostShift s μ)) t = 0 ∧
       MotorForce.motorForceBivector MotorForce.boostShift ≠ 0 :=
   MotorForce.position_accel_zero_force_not μ t
+
+example :
+    (∀ τ : ℝ, τ ≠ 0 → 0 < Q31 (MotorWorldline.boostShiftOrigin τ)) ∧
+      MotorWorldline.boostShiftOrigin 1 ≠
+        MotorForce.translatorCoefficient MotorForce.boostShift 1 ∧
+        Q31 (MotorWorldline.boostShiftOriginVelocity 0) = 1 ∧
+          Q31 (MotorWorldline.boostShiftOriginVelocity 1) = 0 ∧
+            Q31 (MotorWorldline.boostShiftOriginVelocity 2) = -3 := by
+  have h := MotorWorldline.motorPath_not_causal_history
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
 
 example {rs : ℝ} (hrs : rs ≠ 0) :
     KillingAxis.killingRate rs (MotorForce.translatorCoefficient MotorForce.boostShift 1 1) ≠

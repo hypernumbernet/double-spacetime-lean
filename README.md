@@ -63,6 +63,19 @@ selects the generator from the separation. Once the generator is fixed, the
 motor clock does not multiply the commutator. Reading the exterior rate
 $r_s/(2r^2)$ off the translator clock applies the field law a second time.
 
+[`MotorWorldline.lean`](DoubleSpacetime/Gravity/MotorWorldline.lean).
+The same path does not carry the origin on a causal curve. A pure time
+translator keeps the origin on $\tau e_0$, with interval $-\tau^2$ and
+vanishing acceleration. A pure spatial translator is the translator
+coefficient of `boostShift`. With the unit boost on that same parameter the
+origin goes to $(\tau\sinh\tau,\ \tau\cosh\tau)$. The interval from the
+initial event is $\tau^2$, so every nonzero parameter lies outside the light
+cone. The tangent has square $1-\tau^2$, the same square as the body
+translational coefficient, and it is spacelike at $0$, null at $1$, and
+timelike at $2$. The time coordinate has second derivative $2$ at the origin,
+while the translator coefficient accelerates by zero. The flow parameter is
+not the history of a massive body and not a signal.
+
 [`MotorAdvance.lean`](DoubleSpacetime/Gravity/MotorAdvance.lean).
 Time advance keeps that generator. On axis 0 the accumulated common rapidity
 and the accumulated mismatch are linear, and both accelerations vanish. The

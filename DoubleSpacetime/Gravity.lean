@@ -43,6 +43,12 @@ Child module docs hold the checked boundary, and `Gravity.Regression` adds no cl
   particle's torsional mismatch. The translator coefficient accelerates by zero. The written lag
   force `-m δ(t)` is linear in the parameter, and reading `killingRate` off the translator clock is
   not this commutator.
+* `MotorWorldline` — the origin carried by `motorPath`. A pure time translator stays on `τ e₀`,
+  inside the light cone, with vanishing acceleration. A pure spatial translator is the translator
+  coefficient of `boostShift`. On `boostShift` the origin is `(τ sinh τ, τ cosh τ)`. Its interval
+  is `τ²`, so every nonzero parameter lies outside the initial light cone. The tangent square
+  `1 - τ²` equals the body translational square and changes from spacelike to timelike. This path
+  is not a causal history.
 * `MotorAdvance` — time advance keeps that generator. Accumulated common rapidity and mismatch are
   linear, so both accelerations vanish. The written flow sources the common rapidity and agrees
   with this advance at every parameter only when the lag vanishes. Rebuilding the generator from

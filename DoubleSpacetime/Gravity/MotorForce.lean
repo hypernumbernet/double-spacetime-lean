@@ -11,7 +11,9 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 Position and movement of one motor against the group unit are the motor path `motorPath`: a torsion
 rotor times the truncated null translator `1 + t Ω_trans`. The unit is the reference of that
 factorization. It is not a massive particle. The translator coefficient reads the motor against the
-unit, and it is not a position held by one particle. Space between two particles is the relative
+unit, and it is not a position held by one particle. The orbit of the origin under this path is
+not that coefficient: for `boostShift`, `MotorWorldline` places every nonzero parameter outside the
+light cone of the initial event. Space between two particles is the relative
 motor of `RelationalMotor`. The translator coefficient of this path is linear in the flow
 parameter, so its second derivative vanishes. The body velocity is `M̃ Ṁ`. Its derivative, the
 commutator `[Ω_torsion, Ω_trans]`, is the acceleration of that body velocity. It is not the
