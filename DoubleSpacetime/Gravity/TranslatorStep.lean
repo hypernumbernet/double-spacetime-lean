@@ -7,8 +7,9 @@ A body in this step is a torsion, an offset translator, and a velocity translato
 duration `h` replaces the offset coefficient by `offset + h · velocity` and leaves the torsion and
 the velocity fixed. Steps add. On one shared torsion the relative motor of the updated bodies, read
 at parameter `0`, is the relative motor of the original bodies at parameter `h`. Through a third
-body the relative motors still compose, so a record of absolute offsets is a record of the pairwise
-spaces. The separation coefficient along this step accelerates by zero, and the commutator of each
+body the motors of those updated offsets still compose. Those motors are the pairwise spaces while
+the torsion is shared. `FamilyStep` is the step once the torsions differ. The separation
+coefficient along this step accelerates by zero, and the commutator of each
 body is unchanged because the offset does not enter it.
 
 The absolute motor is not that offset. `placedAt (step b h) 0` drops the rotor that `placedAt b h`

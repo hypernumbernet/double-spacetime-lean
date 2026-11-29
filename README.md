@@ -124,18 +124,33 @@ The witness momentum is null at parameter `1` and timelike at the first node,
 where the coasting phase arrives with acceleration zero.
 
 [`TranslatorStep.lean`](DoubleSpacetime/Gravity/TranslatorStep.lean).
-A finite family advances by that translator. A body is a torsion, an offset
-translator, and a velocity translator. The step of duration $h$ replaces the
+The offset of one body advances by that translator. A body is a torsion, an
+offset translator, and a velocity translator. The step of duration $h$ replaces the
 offset coefficient by the offset plus $h$ times the velocity, and it leaves
 the torsion and the velocity fixed. Steps add. On one shared torsion the
 relative motor of the updated bodies, read at parameter $0$, is the relative
-motor of the original bodies at parameter $h$. Through a third body those
-motors still compose, so absolute offsets are a record of the pairwise
-spaces. The separation coefficient accelerates by zero. The stored offset is
+motor of the original bodies at parameter $h$. Through a third body the motors
+of those updated offsets still compose. Those motors are the pairwise spaces
+while the torsion is shared. The separation coefficient accelerates by zero.
+The stored offset is
 not the absolute motor: discarding the accumulated rotor is a different
 element. A unit rotation on axis $1$ sends the body-frame translational
 coefficient onto $e_3$. One Euler step that adds that coefficient leaves the
 $e_1$ axis, and the translator coefficient stays on it.
+
+[`FamilyStep.lean`](DoubleSpacetime/Gravity/FamilyStep.lean).
+The free step of a family replaces the motor $M$ by
+$\exp(h\Omega_{\mathrm{torsion}})\, M\, (1 + h\Omega_{\mathrm{velocity}})$.
+The torsion and the velocity translator stay, and two steps add because the
+parameter adds. The pairwise spaces of the updated motors still compose. On
+one shared torsion this motor agrees with the offset ledger. Three boosts of
+rapidities $1$, $2$, and $3$, with one common velocity along $e_1$, have one
+offset after any duration, so the ledger reads the unit through the middle
+body. The motors at parameter $1$ leave the rotor of rapidity $2$ plus the
+commutator of that rotor with the common translator, and the commutator does
+not vanish. The common duration is the reading parameter. On this sample both
+translators have time coefficient $0$. No mass is assigned, and the chart
+term is not a step.
 
 The repulsive layer is the sign of $\gamma_s$. A positive chart term labels
 the radius. On this sample the separation accelerates by zero, so the label
@@ -205,7 +220,9 @@ reads one motor in three ways, and each reading is a theorem, so none of the
 three is an open Goal. Against the unit, body-frame acceleration is the
 commutator. Between two particles, the relative motor is the space and its
 body velocity is the momentum; the chart term labels the radius, and the
-quoted core is not a turning point of that separation. A shell packet reads
+quoted core is not a turning point of that separation. A free family advances each
+motor by its own torsion and its own velocity translator, and the offset
+ledger agrees with that step on one shared torsion. A shell packet reads
 the Euclidean scalar of the translator, a different number from the Minkowski
 scalar the rotor preserves. A later statement that uses one of these objects
 as another is a refusal.

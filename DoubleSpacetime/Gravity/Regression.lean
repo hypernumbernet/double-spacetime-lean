@@ -119,6 +119,7 @@ import DoubleSpacetime.Gravity.BothChannels
 import DoubleSpacetime.Gravity.LayerForce
 import DoubleSpacetime.Gravity.RepulsionMomentum
 import DoubleSpacetime.Gravity.TranslatorStep
+import DoubleSpacetime.Gravity.FamilyStep
 import DoubleSpacetime.Gravity.ElectronExclusion
 import DoubleSpacetime.Gravity.SpinVersusExclusion
 import DoubleSpacetime.Gravity.ChannelBridge
@@ -3033,6 +3034,40 @@ example :
     TranslatorStep.placedAt (TranslatorStep.step TranslatorStep.spinBody 1) 0 ≠
       TranslatorStep.placedAt TranslatorStep.spinBody 1 :=
   TranslatorStep.step_drops_rotor
+
+/-- Regression: the free family step is the later motor. -/
+example (b : TranslatorStep.PlacedBody) (t h : ℝ) :
+    NormedSpace.exp (h • Motor.omegaTorsion b.torsion) * TranslatorStep.placedAt b t *
+        (1 + h • Motor.omegaTrans b.velocity) =
+      TranslatorStep.placedAt b (t + h) :=
+  FamilyStep.advance_motor b t h
+
+/-- Regression: on one shared torsion the offset ledger is the space. -/
+example :
+    RelationalMotor.between
+        (TranslatorStep.placedAt (TranslatorStep.step TranslatorStep.coastSlow 1) 0)
+        (TranslatorStep.placedAt (TranslatorStep.step TranslatorStep.coastFast 1) 0) =
+      RelationalMotor.between (TranslatorStep.placedAt TranslatorStep.coastSlow 1)
+        (TranslatorStep.placedAt TranslatorStep.coastFast 1) :=
+  FamilyStep.shared_ledger_is_space
+
+/-- Regression: three distinct boosts. The offset ledger reads the unit. -/
+example :
+    RelationalMotor.between
+          (TranslatorStep.placedAt (TranslatorStep.step (FamilyStep.boostBody 1) 1) 0)
+          (TranslatorStep.placedAt (TranslatorStep.step (FamilyStep.boostBody 2) 1) 0) *
+        RelationalMotor.between
+          (TranslatorStep.placedAt (TranslatorStep.step (FamilyStep.boostBody 2) 1) 0)
+          (TranslatorStep.placedAt (TranslatorStep.step (FamilyStep.boostBody 3) 1) 0) = 1 ∧
+      RelationalMotor.between (TranslatorStep.placedAt (FamilyStep.boostBody 1) 1)
+            (TranslatorStep.placedAt (FamilyStep.boostBody 2) 1) *
+          RelationalMotor.between (TranslatorStep.placedAt (FamilyStep.boostBody 2) 1)
+            (TranslatorStep.placedAt (FamilyStep.boostBody 3) 1) ≠ 1 ∧
+        RelationalMotor.between (TranslatorStep.placedAt (FamilyStep.boostBody 1) 1)
+            (TranslatorStep.placedAt (FamilyStep.boostBody 3) 1) ≠
+          Motor.rotorTorsion (Amplification.pureBoost 2) :=
+  ⟨FamilyStep.family_not_offset_ledger.1, FamilyStep.family_not_offset_ledger.2.1,
+    FamilyStep.family_not_offset_ledger.2.2.2.1⟩
 
 example :
     SpinVersusExclusion.samePlace
