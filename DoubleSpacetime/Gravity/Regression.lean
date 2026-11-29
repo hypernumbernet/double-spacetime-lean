@@ -120,6 +120,7 @@ import DoubleSpacetime.Gravity.LayerForce
 import DoubleSpacetime.Gravity.RepulsionMomentum
 import DoubleSpacetime.Gravity.TranslatorStep
 import DoubleSpacetime.Gravity.FamilyStep
+import DoubleSpacetime.Gravity.FamilyCoast
 import DoubleSpacetime.Gravity.ElectronExclusion
 import DoubleSpacetime.Gravity.SpinVersusExclusion
 import DoubleSpacetime.Gravity.ChannelBridge
@@ -3068,6 +3069,38 @@ example :
           Motor.rotorTorsion (Amplification.pureBoost 2) :=
   ⟨FamilyStep.family_not_offset_ledger.1, FamilyStep.family_not_offset_ledger.2.1,
     FamilyStep.family_not_offset_ledger.2.2.2.1⟩
+
+/-- Regression: distinct speeds. The ledger is the translator of coefficient `2`. -/
+example :
+    RelationalMotor.between
+          (TranslatorStep.placedAt (TranslatorStep.step FamilyCoast.slow 1) 0)
+          (TranslatorStep.placedAt (TranslatorStep.step FamilyCoast.fast 1) 0) =
+        1 + Motor.omegaTrans (RelationalMotor.along1 2) ∧
+      RelationalMotor.between (TranslatorStep.placedAt FamilyCoast.slow 1)
+          (TranslatorStep.placedAt FamilyCoast.fast 1) ≠
+        RelationalMotor.between
+          (TranslatorStep.placedAt (TranslatorStep.step FamilyCoast.slow 1) 0)
+          (TranslatorStep.placedAt (TranslatorStep.step FamilyCoast.fast 1) 0) ∧
+        FamilyCoast.velocitySum (TranslatorStep.step FamilyCoast.slow 1)
+            (TranslatorStep.step FamilyCoast.mid 1)
+            (TranslatorStep.step FamilyCoast.fast 1) 1 = 6 ∧
+          Motor.omegaTrans ⟨fun μ =>
+              FamilyCoast.velocitySum FamilyCoast.slow FamilyCoast.mid FamilyCoast.fast μ⟩ ≠
+            RelationalMotor.between (TranslatorStep.placedAt FamilyCoast.slow 1)
+              (TranslatorStep.placedAt FamilyCoast.fast 1) :=
+  ⟨FamilyCoast.coast_splits.2.2.1, FamilyCoast.coast_splits.2.2.2.1,
+    FamilyCoast.coast_splits.2.2.2.2.1, FamilyCoast.coast_splits.2.2.2.2.2⟩
+
+/-- Regression: an equal and opposite velocity increment is not the coast. -/
+example :
+    (FamilyCoast.exchange FamilyCoast.slow (-1)).velocity.lambda 1 +
+        (FamilyCoast.exchange FamilyCoast.fast 1).velocity.lambda 1 =
+      FamilyCoast.slow.velocity.lambda 1 + FamilyCoast.fast.velocity.lambda 1 ∧
+      (FamilyCoast.exchange FamilyCoast.fast 1).velocity.lambda 1 -
+          (FamilyCoast.exchange FamilyCoast.slow (-1)).velocity.lambda 1 ≠
+        (TranslatorStep.step FamilyCoast.fast 1).velocity.lambda 1 -
+          (TranslatorStep.step FamilyCoast.slow 1).velocity.lambda 1 :=
+  FamilyCoast.exchange_not_coast
 
 example :
     SpinVersusExclusion.samePlace

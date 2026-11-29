@@ -152,6 +152,22 @@ not vanish. The common duration is the reading parameter. On this sample both
 translators have time coefficient $0$. No mass is assigned, and the chart
 term is not a step.
 
+[`FamilyCoast.lean`](DoubleSpacetime/Gravity/FamilyCoast.lean).
+The same free step, read on one parameter for every body. Every velocity
+translator stays, so the sum of the velocity coefficients is unchanged. No
+mass is stored, and that sum is not the body velocity of a pair. Two bodies
+released from the unit, on boosts of rapidities $\theta$ and $\varphi$ and
+speeds $c$ and $d$ along $e_1$, have ledger space $1 + \Omega(h(d - c))$.
+The motors leave the rotor of rapidity $h(\varphi - \theta)$ between those
+translators. The spaces agree when that rotor is the unit. On rapidities
+$1$ and $3$ and speeds $1$ and $3$ the ledger is the translator of
+coefficient $2$, and the motors are not that translator. Both readings
+compose through the middle body, and composition does not identify them.
+An equal and opposite increment of the outer velocities keeps their
+coefficient sum and changes their difference. The coast changes neither.
+The common duration is the reading parameter, not a proper time. On this
+sample every velocity has time coefficient $0$.
+
 The repulsive layer is the sign of $\gamma_s$. A positive chart term labels
 the radius. On this sample the separation accelerates by zero, so the label
 is not a push of the separation. The coast from coefficient $2$ to $4$ is not

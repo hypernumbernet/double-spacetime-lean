@@ -176,6 +176,17 @@ Child module docs hold the checked boundary, and `Gravity.Regression` adds no cl
   commutator of that rotor with the common translator, and the commutator does not vanish. The
   common duration is the reading parameter. On this sample both translators have time coefficient
   `0`. No mass is assigned, and the chart term is not a step.
+* `FamilyCoast` — the same free step, read on one parameter for every body. Every velocity
+  translator stays, so the sum of the velocity coefficients is unchanged. No mass is stored, and
+  that sum is not the body velocity of a pair. Two bodies released from the unit, on boosts of
+  rapidities `θ` and `φ` and speeds `c` and `d` along `e₁`, have ledger space
+  `1 + Ω(h (d - c))`. The motors leave the rotor of rapidity `h (φ - θ)` between those
+  translators. The spaces agree when that rotor is the unit. On rapidities `1` and `3` and speeds
+  `1` and `3` the ledger is the translator of coefficient `2`, and the motors are not that
+  translator. Both readings compose through the middle body, and composition does not identify
+  them. An equal and opposite increment of the outer velocities keeps their coefficient sum and
+  changes their difference. The coast changes neither. The common duration is the reading
+  parameter. On this sample every velocity has time coefficient `0`.
 * `ElectronExclusion` — two electrons above the Bohr radius repel electrically and attract
   gravitationally; no spin-statistics theorem is claimed.
 * `SpinVersusExclusion` — spin reversal keeps the place and reverses the spin vector; no

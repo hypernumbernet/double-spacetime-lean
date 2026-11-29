@@ -15,6 +15,8 @@ after any duration, so the ledger reads the unit through the middle body. The mo
 `1` leave the rotor of rapidity `2` plus the commutator of that rotor with the common translator.
 The ledger drops both. The common duration is the reading parameter. On this sample both
 translators have time coefficient `0`. No mass is assigned, and the chart term is not a step.
+`FamilyCoast` is the same step when the speeds differ. The sum of the velocity coefficients
+is not a pairwise motor.
 -/
 
 noncomputable section
