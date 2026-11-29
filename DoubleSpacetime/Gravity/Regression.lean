@@ -118,6 +118,7 @@ import DoubleSpacetime.Gravity.LengthRule
 import DoubleSpacetime.Gravity.BothChannels
 import DoubleSpacetime.Gravity.LayerForce
 import DoubleSpacetime.Gravity.RepulsionMomentum
+import DoubleSpacetime.Gravity.TranslatorStep
 import DoubleSpacetime.Gravity.ElectronExclusion
 import DoubleSpacetime.Gravity.SpinVersusExclusion
 import DoubleSpacetime.Gravity.ChannelBridge
@@ -2982,6 +2983,56 @@ example {ι : Type*} [DecidableEq ι] {ℓ G : ℝ} {mass : ι → ℝ} {pos : �
       0 < inner ℝ (gravityLayerPush (G * mass i * mass j) ℓ (pos j) (pos i))
         ((‖pos i - pos j‖)⁻¹ • (pos i - pos j)) :=
   gravityLayerForce_each_repulsive hi hG hm hdist hγ
+
+/-- Regression: durations add on the translational step. -/
+example :
+    TranslatorStep.step (TranslatorStep.step TranslatorStep.coastFast 1) 1 =
+      TranslatorStep.step TranslatorStep.coastFast 2 := by
+  rw [TranslatorStep.step_add]
+  norm_num
+
+/-- Regression: adding the body-frame coefficient leaves the translator axis. -/
+example :
+    (fun μ => MotorForce.translatorCoefficient TranslatorStep.spinShift 1 μ +
+        MotorForce.bodyTransCoefficient TranslatorStep.spinShift 1 μ) ≠
+      MotorForce.translatorCoefficient TranslatorStep.spinShift 2 :=
+  TranslatorStep.bodyFrame_step_ne_translator
+
+/-- Regression: half the chart term does not carry the coast from `2` to `4`. -/
+example :
+    TranslatorStep.verletComponent
+        (RelationalMotor.separationCoefficient RelationalMotor.zeroTrans RelationalMotor.zeroTrans
+          (RelationalMotor.along1 1) (RelationalMotor.along1 3) 1 1)
+        ((RelationalMotor.along1 3).lambda 1 - (RelationalMotor.along1 1).lambda 1)
+        (gravityLayerTerm 1 RepulsionMomentum.sampleLength
+          (RelationalMotor.separationCoefficient RelationalMotor.zeroTrans RelationalMotor.zeroTrans
+            (RelationalMotor.along1 1) (RelationalMotor.along1 3) 1 1))
+        1 ≠
+      RelationalMotor.separationCoefficient RelationalMotor.zeroTrans RelationalMotor.zeroTrans
+        (RelationalMotor.along1 1) (RelationalMotor.along1 3) 2 1 :=
+  TranslatorStep.verlet_ne_separation
+
+/-- Regression: opposite chart kicks keep the velocity sum and change the relative rate. -/
+example :
+    (TranslatorStep.chartKick TranslatorStep.coastSlow
+          (-gravityLayerTerm 1 RepulsionMomentum.sampleLength 2)).velocity.lambda 1 +
+        (TranslatorStep.chartKick TranslatorStep.coastFast
+          (gravityLayerTerm 1 RepulsionMomentum.sampleLength 2)).velocity.lambda 1 =
+      TranslatorStep.coastSlow.velocity.lambda 1 +
+        TranslatorStep.coastFast.velocity.lambda 1 ∧
+      (TranslatorStep.chartKick TranslatorStep.coastFast
+            (gravityLayerTerm 1 RepulsionMomentum.sampleLength 2)).velocity.lambda 1 -
+          (TranslatorStep.chartKick TranslatorStep.coastSlow
+            (-gravityLayerTerm 1 RepulsionMomentum.sampleLength 2)).velocity.lambda 1 ≠
+        (TranslatorStep.step TranslatorStep.coastFast 1).velocity.lambda 1 -
+          (TranslatorStep.step TranslatorStep.coastSlow 1).velocity.lambda 1 :=
+  TranslatorStep.thirdLaw_not_relative_rate
+
+/-- Regression: the updated offset is not the motor with its accumulated rotor. -/
+example :
+    TranslatorStep.placedAt (TranslatorStep.step TranslatorStep.spinBody 1) 0 ≠
+      TranslatorStep.placedAt TranslatorStep.spinBody 1 :=
+  TranslatorStep.step_drops_rotor
 
 example :
     SpinVersusExclusion.samePlace

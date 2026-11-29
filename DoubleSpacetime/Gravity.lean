@@ -157,6 +157,16 @@ Child module docs hold the checked boundary, and `Gravity.Regression` adds no cl
   coefficient `1`, not that gap, and body velocity `0`. Distinct admissible shell boosts leave a
   rotor, whose mismatch is not `γ_s`. The repulsive layer stays the sign of `γ_s`. No angular
   momentum and no shell mass are assigned.
+* `TranslatorStep` — a body is a torsion, an offset translator, and a velocity translator. The step
+  of duration `h` replaces the offset by `offset + h · velocity` and leaves the torsion and the
+  velocity fixed. Steps add. On one shared torsion the relative motor of the updated bodies at
+  parameter `0` is the relative motor at parameter `h`. Absolute offsets still compose through a
+  third body. The separation coefficient accelerates by zero, and the commutator is unchanged.
+  `placedAt (step b h) 0` drops the accumulated rotor. On a unit rotation about axis `1` the
+  body-frame translational coefficient grows on `e₃`, and one step that adds it leaves `e₁`. The
+  translator coefficient stays on `e₁`. On speeds `1` and `3` the Verlet update that adds half the
+  chart term does not carry the separation from `2` to `4`. Opposite chart kicks keep the velocity
+  sum and change the relative rate. No mass is assigned, and `ℓ` stays an input.
 * `ElectronExclusion` — two electrons above the Bohr radius repel electrically and attract
   gravitationally; no spin-statistics theorem is claimed.
 * `SpinVersusExclusion` — spin reversal keeps the place and reverses the spin vector; no

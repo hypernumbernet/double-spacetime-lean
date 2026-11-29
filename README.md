@@ -123,9 +123,26 @@ fixes the spatial legs, so the torsion-star labels at radii `2` and `4` stay.
 The witness momentum is null at parameter `1` and timelike at the first node,
 where the coasting phase arrives with acceleration zero.
 
+[`TranslatorStep.lean`](DoubleSpacetime/Gravity/TranslatorStep.lean).
+A finite family advances by that translator. A body is a torsion, an offset
+translator, and a velocity translator. The step of duration $h$ replaces the
+offset coefficient by the offset plus $h$ times the velocity, and it leaves
+the torsion and the velocity fixed. Steps add. On one shared torsion the
+relative motor of the updated bodies, read at parameter $0$, is the relative
+motor of the original bodies at parameter $h$. Through a third body those
+motors still compose, so absolute offsets are a record of the pairwise
+spaces. The separation coefficient accelerates by zero. The stored offset is
+not the absolute motor: discarding the accumulated rotor is a different
+element. A unit rotation on axis $1$ sends the body-frame translational
+coefficient onto $e_3$. One Euler step that adds that coefficient leaves the
+$e_1$ axis, and the translator coefficient stays on it.
+
 The repulsive layer is the sign of $\gamma_s$. A positive chart term labels
 the radius. On this sample the separation accelerates by zero, so the label
-is not a push of the separation. Length `1` selects the reversal
+is not a push of the separation. The coast from coefficient $2$ to $4$ is not
+the Verlet update that adds half the chart term. Opposite chart kicks keep
+the sum of the two velocity coefficients and change their difference, so that
+cancellation is not the translator step. Length `1` selects the reversal
 $1/(2x_1)$ inside $(1/2, 1)$. The quoted core `1/2` lies strictly inside that
 node. A spatial translator reaches both radii with acceleration zero, and its
 commutator with the unit boost time-shifts the event at the core while the
