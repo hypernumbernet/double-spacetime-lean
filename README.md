@@ -28,8 +28,7 @@ Entry point for the Diophantine path:
 (`import DoubleSpacetime.Basic`). Gravity and four-valued logic are parallel
 tracks. Their barrels are not re-exported from `Basic`. The root
 [`DoubleSpacetime.lean`](DoubleSpacetime.lean) imports `Basic` and `Gravity`
-together. [`site/`](site/index.html) is a plain-language introduction and adds
-no claim.
+together.
 
 ## The motor
 
@@ -620,7 +619,6 @@ DoubleSpacetime/
   Logic.lean                   D4L barrel
   Logic/                       D4L, and Logic/Quantum (the packet reading)
 Goals/                         Open targets. Sorry allowed. Not imported by the library
-site/                          Plain-language introduction. Adds no claim
 ```
 
 English and Japanese notes live in the companion repository, not in this tree.
