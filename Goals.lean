@@ -1,6 +1,8 @@
 import Goals.Diophantine.Headlines
 import Goals.Diophantine.Residuals
 import Goals.Diophantine.Bridges
+import Goals.Gravity.AtomicModel
+import Goals.Gravity.ReissnerBridge
 
 set_option linter.style.whitespace false
 

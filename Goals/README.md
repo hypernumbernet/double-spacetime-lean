@@ -7,9 +7,10 @@ Policy: see [`POLICY.md`](POLICY.md).
 Build: `lake build Goals` (sorry allowed). The default `lake build` does not
 include this library.
 
-Open `sorry` count: **12** (`scripts/count_goals.sh`). All twelve are
-Diophantine leaves and bridges. A physics aim below is not a Lean Goal until
-the main library defines its `Prop`.
+Open `sorry` count: **18** (`scripts/count_goals.sh`): twelve Diophantine
+leaves and bridges plus six gravity targets (RN↔DST and atomic model;
+see `Goals/Gravity/` and `docs/audit-2026-12.md`). A physics aim below is
+not a Lean Goal until the main library defines its `Prop`.
 
 ## Work order
 
@@ -73,13 +74,16 @@ identifies `u` with a laboratory field.
 
 ## Open `sorry` catalogue
 
-Twelve Diophantine leaves and bridges. This catalogue is not the work order.
+Twelve Diophantine leaves and bridges plus six gravity targets. This
+catalogue is not the work order.
 
 | Module | Count | What is open |
 | --- | ---: | --- |
 | `Diophantine/Residuals.lean` | 7 | `FermatMixedMotorOddPrimeResidual` and the six Beal leaves |
 | `Diophantine/Bridges.lean` | 5 | abc modular; Collatz, Goldbach, Polignac, and the critical-line bridge |
-| **Total** | **12** | |
+| `Gravity/ReissnerBridge.lean` | 2 | RN factor ↔ DST link; 0.5458·r_Q barrier fraction |
+| `Gravity/AtomicModel.lean` | 4 | Groove depth, quantum exclusion, Bohm spectrum, shell occupancy |
+| **Total** | **18** | |
 
 ### Beal leaves
 

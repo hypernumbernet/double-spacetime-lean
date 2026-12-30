@@ -132,6 +132,8 @@ import DoubleSpacetime.Gravity.MassCoefficient
 import DoubleSpacetime.Gravity.GravitonQuantum
 import DoubleSpacetime.Gravity.GravitonLogic
 import DoubleSpacetime.Gravity.LineWindow
+import DoubleSpacetime.Gravity.CosmicSignTransition
+import DoubleSpacetime.Gravity.ReissnerNordstromAtomic
 
 /-!
 # Gravity regression examples
