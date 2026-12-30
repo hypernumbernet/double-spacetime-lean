@@ -1,3 +1,12 @@
+> [!IMPORTANT]
+> **Development of this repository has ended.**
+>
+> The dual spacetime theory has been revised, and its current papers and Lean proofs are maintained at [hypernumbernet/double-spacetime-theory](https://github.com/hypernumbernet/double-spacetime-theory). This repository is kept as a historical record.
+>
+> **このリポジトリの開発は終了しました。**
+>
+> 二重時空理論は修正され、現在の論文と Lean による証明は [hypernumbernet/double-spacetime-theory](https://github.com/hypernumbernet/double-spacetime-theory) で管理しています。このリポジトリは過去の記録として残しています。
+
 # DoubleSpacetime
 
 This repository is the Lean 4 record of **Double Spacetime Theory**. The shared
